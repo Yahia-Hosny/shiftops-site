@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShiftOps Studio — Cut Your Zapier &amp; Make Task Tax with Self-Hosted n8n 3.0</title>
+  <meta name="description" content="Fixed-price 5-day migration from Zapier/Make to hardened self-hosted n8n 3.0 (Docker + PostgreSQL 16 + Caddy HTTPS + Backups + Alerts) on your own server." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #26324a;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky; top: 0; background: rgba(11,15,23,0.92); backdrop-filter: blur(8px); z-index: 10;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent-2); display: inline-block; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #06121e; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.3);
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.03em; }
+    .subtitle { max-width: 700px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    section { padding: 42px 0; }
+    .section-title { font-size: 1.65rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-desc { color: var(--muted); margin: 0 0 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border); font-size: 0.95rem;
+    }
+    .field { margin-bottom: 14px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-green { color: var(--accent-2); }
+    .kpi-warn { color: var(--warn); }
+    .price { font-size: 2rem; font-weight: 800; margin: 10px 0; }
+    ul { padding-left: 18px; margin: 12px 0; color: var(--muted); }
+    li { margin-bottom: 6px; font-size: 0.92rem; }
+    .verdict {
+      margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 0.9rem;
+      background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.35); color: #d8f8e3;
+    }
+    .verdict.warn {
+      background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.4); color: #fde68a;
+    }
+    .arch-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; font-size: 0.85rem; overflow-x: auto; color: #cbd5e1; white-space: pre;
+    }
+    .notice {
+      font-size: 0.82rem; color: var(--muted); border-left: 3px solid var(--accent);
+      padding: 8px 12px; background: rgba(56,189,248,0.06); margin-top: 18px;
+    }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    .toast { font-size: 0.82rem; color: var(--accent-2); margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo"><span class="dot"></span> ShiftOps Studio</div>
+      <nav style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.9rem;">
+        <a href="#calculator">ROI Calculator</a>
+        <a href="#architecture">Reference Stack</a>
+        <a href="#pricing">Fixed Packages</a>
+        <a href="#contact" class="btn btn-primary">Free Teardown</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Productized Automation Operations · Global &amp; MENA</div>
+      <h1>Kill Your Zapier &amp; Make Task Tax.<br/>Run Hardened n8n 3.0 in 5 Days.</h1>
+      <p class="subtitle">
+        Zapier and Make bill you for every step inside every workflow. We migrate your core agency or e-commerce automations to single-tenant, self-hosted <strong>n8n 3.0 + PostgreSQL 16 + HTTPS + nightly backups</strong> on your own server — fixed price, full ownership, zero vendor lock-in.
+      </p>
+      <div class="cta-row">
+        <a href="#calculator" class="btn btn-primary">Calculate Your Savings</a>
+        <a href="#pricing" class="btn">View Fixed-Scope Packages</a>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <h2 class="section-title">Interactive CFO Payback Calculator</h2>
+      <p class="section-desc">Plug in your current automation bill to verify honestly whether migration makes financial sense right now.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="platform">Current Platform</label>
+            <select id="platform">
+              <option value="zapier">Zapier</option>
+              <option value="make">Make.com</option>
+              <option value="mixed">Zapier + Make (Mixed)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bill">Current Monthly Bill (USD)</label>
+            <input id="bill" type="number" min="0" step="10" value="600" />
+          </div>
+          <div class="field">
+            <label for="runs">Monthly Full Workflow Runs</label>
+            <input id="runs" type="number" min="0" step="100" value="5000" />
+          </div>
+          <div class="field">
+            <label for="steps">Average Action Steps per Run</label>
+            <input id="steps" type="number" min="1" max="50" value="6" />
+          </div>
+          <div class="field">
+            <label for="workflows">Active Workflows to Migrate</label>
+            <input id="workflows" type="number" min="1" max="100" value="5" />
+          </div>
+          <div class="field">
+            <label for="hosting">Target n8n Hosting</label>
+            <select id="hosting">
+              <option value="18">Self-Hosted VPS (Docker + Postgres, ~$18/mo)</option>
+              <option value="55">n8n Cloud Pro (~$55/mo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="grid-2" style="gap:12px;">
+            <div class="kpi">
+              <div class="kpi-label">Billable Tasks / mo</div>
+              <div class="kpi-val" id="outTasks">30,000</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">n8n Executions / mo</div>
+              <div class="kpi-val" id="outExecs">5,000</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Monthly Gross Savings</div>
+              <div class="kpi-val kpi-green" id="outMonthly">$582</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">12-Month Gross Savings</div>
+              <div class="kpi-val kpi-green" id="outAnnual">$6,984</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Recommended Sprint</div>
+              <div class="kpi-val" id="outFee">$950</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Upfront Payback</div>
+              <div class="kpi-val" id="outPayback">1.6 mo</div>
+            </div>
+          </div>
+          <div id="verdictBox" class="verdict"></div>
+          <div style="margin-top:16px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-primary" id="copyBtn">Copy CFO Business Case</button>
+            <span class="toast" id="copyToast"></span>
+          </div>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Transparency Note:</strong> Calculations above are illustrative estimates based on your inputs and typical €16/mo ($18) VPS pricing (or ~$55/mo n8n Cloud Pro). Third-party API/LLM usage billed directly by vendors is excluded.
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2 class="section-title">Production Architecture Blueprint</h2>
+      <p class="section-desc">Unlike fragile single-container SQLite installs, every ShiftOps deployment ships with PostgreSQL, automatic TLS, retention pruning, nightly dumps, and global error alerts — hosted inside your own cloud account.</p>
+      <div class="card">
+        <div class="arch-box">Internet (HTTPS 443)
+   │
+   ▼
+[ Caddy 2 Reverse Proxy ]  ── Auto Let's Encrypt TLS + HSTS + gzip/zstd
+   │ (Docker bridge: proxy)
+   ▼
+[ n8n 3.x (Pinned Release) ] ── EXECUTIONS_DATA_PRUNE=true (7 days)
+   │                            Global Error Router -> Slack / Alert Webhook
+   │ (Docker bridge: internal ONLY — DB never exposed publicly)
+   ▼
+[ PostgreSQL 16 Alpine ]  ── Healthchecks + nightly pg_dump + workflow JSON export
+                              (14-day retention + SHA-256 manifest)</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Fixed-Scope Packages (50% Deposit / 50% on UAT Sign-Off)</h2>
+      <p class="section-desc">Clear deliverables, zero hourly surprise bills. Full compliance with n8n's Sustainable Use License (single-tenant client-owned server).</p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="kpi-label">Diagnostic</div>
+          <div class="price">$290</div>
+          <strong>Automation Audit</strong>
+          <ul>
+            <li>Full Zapier/Make workflow inventory</li>
+            <li>Honest savings &amp; payback report</li>
+            <li>Target n8n 3.0 architecture blueprint</li>
+            <li>100% credited toward Sprint (14 days)</li>
+          </ul>
+          <div style="font-size:0.8rem; color:var(--muted);">MENA Tier: SAR 1,000 / EGP 12,000</div>
+        </div>
+        <div class="card" style="border-color:var(--accent);">
+          <div class="kpi-label" style="color:var(--accent);">Most Popular · 5 Days</div>
+          <div class="price">$950</div>
+          <strong>Starter Migration Sprint</strong>
+          <ul>
+            <li>Hardened Docker + Postgres 16 + Caddy</li>
+            <li>Migrate &amp; test up to 5 workflows</li>
+            <li>Global error alerts + nightly backups</li>
+            <li>Runbook + 14-day warranty</li>
+          </ul>
+          <div style="font-size:0.8rem; color:var(--muted);">MENA Tier: SAR 3,500 / EGP 35,000</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Scale · 7–10 Days</div>
+          <div class="price">$1,950</div>
+          <strong>Growth Migration Sprint</strong>
+          <ul>
+            <li>Everything in Starter Sprint</li>
+            <li>Up to 12 workflows migrated/built</li>
+            <li>Shopify Profit Ledger &amp; KPI digest</li>
+            <li>Handover call + 30-day warranty</li>
+          </ul>
+          <div style="font-size:0.8rem; color:var(--muted);">MENA Tier: SAR 7,200 / EGP 70,000</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Recurring Care</div>
+          <div class="price">$290<span style="font-size:1rem; color:var(--muted);">/mo</span></div>
+          <strong>Ops Care Retainer</strong>
+          <ul>
+            <li>Bi-weekly n8n security upgrades (26/yr)</li>
+            <li>Backup integrity &amp; uptime checks</li>
+            <li>API breakage fixes &amp; error triage</li>
+            <li>2 hrs/mo tweaks (Growth: $490/mo)</li>
+          </ul>
+          <div style="font-size:0.8rem; color:var(--muted);">MENA: SAR 1,100 / EGP 12,000 mo</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card" style="text-align:center;">
+        <h2 class="section-title">Free 1-Workflow Teardown</h2>
+        <p class="section-desc" style="max-width:640px; margin:0 auto 20px;">
+          Run the calculator above, copy your 5-line CFO summary, and reply to our intro email or share your top workflow for a free async teardown — honest payback math, zero pushy sales deck.
+        </p>
+        <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary" id="copyBtnBottom">Copy Your Calculator Summary</button>
+          <a href="#calculator" class="btn">Adjust Inputs Above</a>
+        </div>
+        <div class="toast" id="copyToastBottom" style="margin:10px 0 0; min-height:18px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>ShiftOps Studio</strong> · Independent Automation Engineering · Single-Tenant Client Deployments<br/>
+      Bank Transfer (IBAN) &amp; InstaPay (Egypt) accepted · No fabricated clients, logos, or testimonials.
+    </div>
+  </footer>
+
+  <script>
+    const els = {
+      platform: document.getElementById('platform'),
+      bill: document.getElementById('bill'),
+      runs: document.getElementById('runs'),
+      steps: document.getElementById('steps'),
+      workflows: document.getElementById('workflows'),
+      hosting: document.getElementById('hosting'),
+      outTasks: document.getElementById('outTasks'),
+      outExecs: document.getElementById('outExecs'),
+      outMonthly: document.getElementById('outMonthly'),
+      outAnnual: document.getElementById('outAnnual'),
+      outFee: document.getElementById('outFee'),
+      outPayback: document.getElementById('outPayback'),
+      verdictBox: document.getElementById('verdictBox'),
+      copyBtn: document.getElementById('copyBtn'),
+      copyToast: document.getElementById('copyToast'),
+      copyBtnBottom: document.getElementById('copyBtnBottom'),
+      copyToastBottom: document.getElementById('copyToastBottom')
+    };
+
+    let latestSummary = '';
+
+    function compute() {
+      const platform = els.platform.value;
+      const bill = Math.max(0, Number(els.bill.value) || 0);
+      const runs = Math.max(0, Math.round(Number(els.runs.value) || 0));
+      const steps = Math.max(1, Math.round(Number(els.steps.value) || 1));
+      const wf = Math.max(1, Math.round(Number(els.workflows.value) || 1));
+      const infra = Number(els.hosting.value) || 18;
+
+      const tasks = runs * steps;
+      const monthlySavings = bill - infra;
+      const annualSavings = monthlySavings * 12;
+      const tier = wf <= 5 ? { name: 'Starter Migration Sprint', fee: 950 }
+        : wf <= 12 ? { name: 'Growth Migration Sprint', fee: 1950 }
+        : { name: 'Custom Architecture', fee: 3200 };
+      const payback = monthlySavings > 0 ? tier.fee / monthlySavings : null;
+
+      els.outTasks.textContent = tasks.toLocaleString();
+      els.outExecs.textContent = runs.toLocaleString();
+      els.outMonthly.textContent = (monthlySavings >= 0 ? '$' : '-$') + Math.abs(Math.round(monthlySavings)).toLocaleString();
+      els.outAnnual.textContent = (annualSavings >= 0 ? '$' : '-$') + Math.abs(Math.round(annualSavings)).toLocaleString();
+      els.outFee.textContent = '$' + tier.fee.toLocaleString();
+      els.outPayback.textContent = payback !== null ? payback.toFixed(1) + ' mo' : 'N/A';
+
+      els.outMonthly.className = 'kpi-val ' + (monthlySavings > 0 ? 'kpi-green' : 'kpi-warn');
+      els.outAnnual.className = 'kpi-val ' + (annualSavings > 0 ? 'kpi-green' : 'kpi-warn');
+
+      let verdict = '';
+      let isWarn = false;
+      if (monthlySavings <= 0 || (payback !== null && payback > 12)) {
+        isWarn = true;
+        verdict = 'Not recommended on SaaS savings alone yet — your current bill is low enough that staying on ' + platform.toUpperCase() + ' is more economical unless reliability or manual hours are the bottleneck.';
+      } else if (payback <= 4) {
+        verdict = 'Strong Buy — ' + tier.name + ' ($' + tier.fee.toLocaleString() + ') pays for itself in ~' + payback.toFixed(1) + ' months from direct software savings alone ($' + Math.round(annualSavings).toLocaleString() + '/yr gross).';
+      } else {
+        verdict = 'Viable — Moderate software payback (~' + payback.toFixed(1) + ' months). Strongest ROI when combined with Postgres reliability, automated backups, and global error alerting.';
+      }
+      els.verdictBox.className = 'verdict' + (isWarn ? ' warn' : '');
+      els.verdictBox.textContent = verdict;
+
+      latestSummary = [
+        'ShiftOps Migration Business Case (' + platform.toUpperCase() + ' -> n8n 3.0)',
+        'Workflows: ' + wf + ' | Billable tasks/mo: ' + tasks.toLocaleString() + ' vs ' + runs.toLocaleString() + ' n8n executions',
+        'Current Bill: $' + bill + '/mo | Target Infra: $' + infra + '/mo',
+        'Estimated Savings: $' + Math.round(monthlySavings) + '/mo ($' + Math.round(annualSavings).toLocaleString() + '/yr)',
+        'Recommended Package: ' + tier.name + ' ($' + tier.fee.toLocaleString() + ' one-time)',
+        'Payback (infra savings only): ' + (payback !== null ? payback.toFixed(1) + ' months' : 'N/A'),
+        'Assessment: ' + verdict
+      ].join('\n');
+    }
+
+    async function copySummary(toastEl) {
+      try {
+        await navigator.clipboard.writeText(latestSummary);
+        toastEl.textContent = 'Copied business case!';
+      } catch {
+        toastEl.textContent = 'Clipboard unavailable — copy manually from calculator.';
+      }
+      setTimeout(() => { toastEl.textContent = ''; }, 2500);
+    }
+
+    ['platform','bill','runs','steps','workflows','hosting'].forEach(k => {
+      els[k].addEventListener('input', compute);
+      els[k].addEventListener('change', compute);
+    });
+
+    els.copyBtn.addEventListener('click', () => copySummary(els.copyToast));
+    els.copyBtnBottom.addEventListener('click', () => copySummary(els.copyToastBottom));
+
+    compute();
+  </script>
+</body>
+</html>
