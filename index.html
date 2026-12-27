@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShiftOps Studio — Cut Your Zapier &amp; Make Task Tax with Self-Hosted n8n 3.0</title>
-  <meta name="description" content="Fixed-price 5-day migration from Zapier/Make to hardened self-hosted n8n 3.0 (Docker + PostgreSQL 16 + Caddy HTTPS + Backups + Alerts) on your own server." />
+  <title>ShiftOps Studio by Yahia Hosny — Financial Analytics &amp; Hardened n8n 3.7.6 Automation</title>
+  <meta name="description" content="Fixed-price Financial &amp; E-Commerce Profit Analytics Pipelines (Python, SQLite/DuckDB, Power BI) and Hardened Zapier/Make to Self-Hosted n8n 3.7.6 Migrations." />
   <style>
     :root {
       --bg: #0b0f17;
@@ -27,38 +27,50 @@
       line-height: 1.55;
     }
     a { color: var(--accent); text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
     header {
       border-bottom: 1px solid var(--border);
       padding: 18px 0;
       position: sticky; top: 0; background: rgba(11,15,23,0.92); backdrop-filter: blur(8px); z-index: 10;
     }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .logo { font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .logo-sub { font-weight: 500; font-size: 0.84rem; color: var(--muted); }
     .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent-2); display: inline-block; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
     }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
     .btn-primary { background: var(--accent); color: #06121e; border-color: var(--accent); }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .hero { padding: 64px 0 42px; text-align: center; }
+    .btn-green { background: var(--accent-2); color: #05180d; border-color: var(--accent-2); }
+    .hero { padding: 58px 0 34px; text-align: center; }
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px;
       background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.3);
       font-size: 0.8rem; font-weight: 600; margin-bottom: 16px;
     }
-    h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.03em; }
-    .subtitle { max-width: 700px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    h1 { font-size: clamp(1.9rem, 4.3vw, 3.1rem); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.03em; }
+    .subtitle { max-width: 740px; margin: 0 auto 26px; color: var(--muted); font-size: 1.05rem; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    section { padding: 42px 0; }
-    .section-title { font-size: 1.65rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-    .section-desc { color: var(--muted); margin: 0 0 24px; }
+    section { padding: 38px 0; }
+    .section-title { font-size: 1.6rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-desc { color: var(--muted); margin: 0 0 22px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+    }
+    .track-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+      background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.35);
+    }
+    .track-tag.blue {
+      background: rgba(56,189,248,0.12); color: #7dd3fc; border-color: rgba(56,189,248,0.35);
     }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     input, select {
@@ -67,13 +79,13 @@
     }
     .field { margin-bottom: 14px; }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .kpi-green { color: var(--accent-2); }
     .kpi-warn { color: var(--warn); }
-    .price { font-size: 2rem; font-weight: 800; margin: 10px 0; }
+    .price { font-size: 1.95rem; font-weight: 800; margin: 10px 0 6px; }
     ul { padding-left: 18px; margin: 12px 0; color: var(--muted); }
-    li { margin-bottom: 6px; font-size: 0.92rem; }
+    li { margin-bottom: 6px; font-size: 0.9rem; }
     .verdict {
       margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 0.9rem;
       background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.35); color: #d8f8e3;
@@ -84,11 +96,19 @@
     .arch-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px; font-size: 0.85rem; overflow-x: auto; color: #cbd5e1; white-space: pre;
+      padding: 16px; font-size: 0.84rem; overflow-x: auto; color: #cbd5e1; white-space: pre;
     }
     .notice {
       font-size: 0.82rem; color: var(--muted); border-left: 3px solid var(--accent);
-      padding: 8px 12px; background: rgba(56,189,248,0.06); margin-top: 18px;
+      padding: 8px 12px; background: rgba(56,189,248,0.06); margin-top: 16px;
+    }
+    .proof-link { display: block; padding: 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .proof-link:hover { border-color: var(--accent); text-decoration: none; }
+    .proof-title { font-weight: 700; font-size: 0.94rem; color: var(--accent); margin-bottom: 4px; }
+    .proof-meta { font-size: 0.82rem; color: var(--muted); }
+    .scope-note {
+      font-size: 0.78rem; color: var(--muted); margin-top: 10px;
+      border-top: 1px solid var(--border); padding-top: 10px;
     }
     footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
     .toast { font-size: 0.82rem; color: var(--accent-2); margin-left: 10px; }
@@ -97,32 +117,92 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="logo"><span class="dot"></span> ShiftOps Studio</div>
+      <div class="logo"><span class="dot"></span> ShiftOps Studio <span class="logo-sub">by Yahia Hosny</span></div>
       <nav style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:0.9rem;">
+        <a href="#tracks">Two Tracks</a>
+        <a href="#proof">Verified Work</a>
         <a href="#calculator">ROI Calculator</a>
-        <a href="#architecture">Reference Stack</a>
-        <a href="#pricing">Fixed Packages</a>
-        <a href="#contact" class="btn btn-primary">Free Teardown</a>
+        <a href="#pricing">Packages</a>
+        <a href="./profit-demo.html" class="btn btn-green">Live Profit Demo</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="badge">Productized Automation Operations · Global &amp; MENA</div>
-      <h1>Kill Your Zapier &amp; Make Task Tax.<br/>Run Hardened n8n 3.0 in 5 Days.</h1>
+      <div class="badge">Financial Data Engineering &amp; Production Automation · Global, GCC &amp; Egypt</div>
+      <h1>Reconciled Profit Numbers.<br/>Zero Zapier Task Tax.</h1>
       <p class="subtitle">
-        Zapier and Make bill you for every step inside every workflow. We migrate your core agency or e-commerce automations to single-tenant, self-hosted <strong>n8n 3.0 + PostgreSQL 16 + HTTPS + nightly backups</strong> on your own server — fixed price, full ownership, zero vendor lock-in.
+        ShiftOps Studio helps e-commerce brands, agencies, and finance teams replace messy spreadsheets and runaway Zapier/Make bills with <strong>automated Python + Power BI profit pipelines</strong> and <strong>single-tenant self-hosted n8n 3.7.6 stacks</strong> — fixed scope, full ownership, built inside your own environment.
       </p>
       <div class="cta-row">
-        <a href="#calculator" class="btn btn-primary">Calculate Your Savings</a>
+        <a href="./profit-demo.html" class="btn btn-green">Open Live True-Profit Demo</a>
+        <a href="#calculator" class="btn btn-primary">Calculate n8n Migration Savings</a>
         <a href="#pricing" class="btn">View Fixed-Scope Packages</a>
       </div>
     </section>
 
+    <section id="tracks">
+      <h2 class="section-title">Two Productized Engineering Tracks</h2>
+      <p class="section-desc">Run one track independently or connect both end-to-end: automated webhook ingestion into a reconciled financial warehouse.</p>
+      <div class="grid-2">
+        <div class="card" style="border-color:rgba(34,197,94,0.45);">
+          <div class="track-tag">Track 1 · Financial &amp; E-Commerce Analytics</div>
+          <h3 style="margin:0 0 8px;">True-Profit, COD/RTO &amp; Reporting Pipelines</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin:0 0 12px;">
+            Stop trusting inflated platform ROAS or manual Excel closes. We turn Shopify, WooCommerce, Salla/Zid, ERP, and Ad Spend exports into reconciled star-schema reports.
+          </p>
+          <ul>
+            <li><strong>Stack:</strong> Python · Polars / DuckDB / SQLite · SQL · Power BI Star Schema &amp; DAX</li>
+            <li><strong>COD &amp; RTO Accuracy:</strong> Separates Delivered vs RTO vs In-Transit + return shipping burn</li>
+            <li><strong>Control Layer:</strong> Automated DQ quarantine log + row-conservation &amp; P&amp;L tie-outs</li>
+            <li><strong>Fast Entry:</strong> Interactive standalone HTML Executive Report + Power BI CSV exports</li>
+          </ul>
+          <a href="./profit-demo.html" class="btn btn-green" style="margin-top:8px;">Inspect Live Synthetic Demo →</a>
+        </div>
+        <div class="card" style="border-color:rgba(56,189,248,0.45);">
+          <div class="track-tag blue">Track 2 · Automation Infrastructure</div>
+          <h3 style="margin:0 0 8px;">Hardened Zapier / Make → n8n 3.7.6 Migrations</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin:0 0 12px;">
+            Cut per-task automation bills by moving core workflows onto a pinned, backed-up, monitored n8n instance inside your own VPS or cloud account.
+          </p>
+          <ul>
+            <li><strong>Stack:</strong> Pinned <code>n8n:3.7.6</code> Docker Compose + PostgreSQL + Caddy auto-HTTPS</li>
+            <li><strong>Clean Proxy Config:</strong> <code>N8N_WEBHOOK_URL</code>, Node <code>fetch</code> healthcheck, 7-day pruning</li>
+            <li><strong>Disaster Recovery:</strong> Verified <code>backup.sh</code> (<code>pg_dump</code> + <code>export:workflow --output</code> + SHA-256)</li>
+            <li><strong>Alerting:</strong> Global Error Alert Router wired to Slack, Discord, or webhook</li>
+          </ul>
+          <a href="#calculator" class="btn btn-primary" style="margin-top:8px;">Calculate Your Payback →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <h2 class="section-title">Founder &amp; Verified Public Work</h2>
+      <p class="section-desc">Founded and engineered by <strong>Yahia Hosny</strong> — Financial Data Analyst &amp; Automation Engineer (Cairo, Egypt). Inspect real code, case studies, and live demos directly before booking.</p>
+      <div class="grid-4">
+        <a class="proof-link" href="./profit-demo.html">
+          <div class="proof-title">True-Profit &amp; COD/RTO Demo</div>
+          <div class="proof-meta">Live interactive report (synthetic dataset) · 43 valid / 2 quarantined rows · 6/6 tie-outs passed · Bleeder SKU detection.</div>
+        </a>
+        <a class="proof-link" href="https://github.com/Yahia-Hosny/sales-reporting-pipeline" target="_blank" rel="noopener">
+          <div class="proof-title">sales-reporting-pipeline</div>
+          <div class="proof-meta">Public GitHub repo · 42,151 sales lines, 17,310 inventory rows, Polars DQ, 58 checks, DuckDB star schema, 66/66 reconciliation, Power BI PBIP/DAX.</div>
+        </a>
+        <a class="proof-link" href="https://yahia-hosny.github.io/financial-data-analyst-portfolio/" target="_blank" rel="noopener">
+          <div class="proof-title">Financial Analyst Portfolio</div>
+          <div class="proof-meta">4 documented case studies: 1.5h inventory sync (16× faster), 12+ D365 F&amp;O close workflows, 3-way PO/GRN/Invoice match &amp; Power BI DAX optimization.</div>
+        </a>
+        <a class="proof-link" href="https://www.linkedin.com/in/yahia-hosny" target="_blank" rel="noopener">
+          <div class="proof-title">LinkedIn — Yahia Hosny</div>
+          <div class="proof-meta">Direct founder profile · Connect for async workflow teardowns, sample CSV reviews, or white-label agency partnerships.</div>
+        </a>
+      </div>
+    </section>
+
     <section id="calculator">
-      <h2 class="section-title">Interactive CFO Payback Calculator</h2>
-      <p class="section-desc">Plug in your current automation bill to verify honestly whether migration makes financial sense right now.</p>
+      <h2 class="section-title">Interactive CFO Payback Calculator (Track 2)</h2>
+      <p class="section-desc">Plug in your current Zapier/Make bill to verify honestly whether migrating to self-hosted n8n 3.7.6 makes financial sense right now.</p>
       <div class="grid-2">
         <div class="card">
           <div class="field">
@@ -193,68 +273,76 @@
         </div>
       </div>
       <div class="notice">
-        <strong>Transparency Note:</strong> Calculations above are illustrative estimates based on your inputs and typical €16/mo ($18) VPS pricing (or ~$55/mo n8n Cloud Pro). Third-party API/LLM usage billed directly by vendors is excluded.
+        <strong>Transparency Note:</strong> Figures above are illustrative estimates based on your inputs and typical €16/mo ($18) VPS pricing (or ~$55/mo n8n Cloud Pro). Third-party API/LLM usage billed directly by vendors is excluded.
       </div>
     </section>
 
     <section id="architecture">
-      <h2 class="section-title">Production Architecture Blueprint</h2>
-      <p class="section-desc">Unlike fragile single-container SQLite installs, every ShiftOps deployment ships with PostgreSQL, automatic TLS, retention pruning, nightly dumps, and global error alerts — hosted inside your own cloud account.</p>
+      <h2 class="section-title">Live-Verified n8n 3.7.6 Production Blueprint</h2>
+      <p class="section-desc">End-to-end verified on real Docker containers (healthchecks, workflow imports, zero deprecation warnings, and SHA-256 backup archives).</p>
       <div class="card">
         <div class="arch-box">Internet (HTTPS 443)
    │
    ▼
-[ Caddy 2 Reverse Proxy ]  ── Auto Let's Encrypt TLS + HSTS + gzip/zstd
+[ Caddy 2 Reverse Proxy ]    ── Auto Let's Encrypt TLS + HSTS + gzip/zstd
    │ (Docker bridge: proxy)
    ▼
-[ n8n 3.x (Pinned Release) ] ── EXECUTIONS_DATA_PRUNE=true (7 days)
-   │                            Global Error Router -> Slack / Alert Webhook
+[ n8n 3.7.6 (Pinned Tag) ]   ── N8N_WEBHOOK_URL + Node fetch /healthz + 7-day pruning
+   │                            Global Error Router -> Slack / Discord / Webhook
    │ (Docker bridge: internal ONLY — DB never exposed publicly)
    ▼
-[ PostgreSQL 16 Alpine ]  ── Healthchecks + nightly pg_dump + workflow JSON export
-                              (14-day retention + SHA-256 manifest)</div>
+[ PostgreSQL (Internal) ]    ── Nightly backup.sh: pg_dump + export:workflow --output
+                                (docker cp -> gzip + SHA-256 manifest, 14-day retention)</div>
       </div>
     </section>
 
     <section id="pricing">
       <h2 class="section-title">Fixed-Scope Packages (50% Deposit / 50% on UAT Sign-Off)</h2>
-      <p class="section-desc">Clear deliverables, zero hourly surprise bills. Full compliance with n8n's Sustainable Use License (single-tenant client-owned server).</p>
+      <p class="section-desc">Clear deliverables, explicit scope caps, and Founding Client Egypt rates for our first 3 local case studies via InstaPay.</p>
       <div class="grid-4">
         <div class="card">
-          <div class="kpi-label">Diagnostic</div>
-          <div class="price">$290</div>
-          <strong>Automation Audit</strong>
+          <div class="kpi-label">Diagnostic · 48h</div>
+          <div class="price">$150–$290</div>
+          <strong>Profit or Automation Audit</strong>
           <ul>
-            <li>Full Zapier/Make workflow inventory</li>
-            <li>Honest savings &amp; payback report</li>
-            <li>Target n8n 3.0 architecture blueprint</li>
+            <li>True-Profit CSV check <em>or</em> Zapier/Make workflow inventory</li>
+            <li>DQ quarantine + honest ROI payback model</li>
             <li>100% credited toward Sprint (14 days)</li>
           </ul>
-          <div style="font-size:0.8rem; color:var(--muted);">MENA Tier: SAR 1,000 / EGP 12,000</div>
+          <div class="scope-note">
+            <strong>Egypt Founding Client:</strong> EGP 3,500 (InstaPay)<br/>
+            <strong>GCC Tier:</strong> SAR 550–1,000
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--accent-2);">
+          <div class="kpi-label" style="color:var(--accent-2);">Track 1 · 5 Days</div>
+          <div class="price">$275–$650</div>
+          <strong>True-Profit &amp; BI Sprint</strong>
+          <ul>
+            <li>Orders + COGS + COD/RTO + Ad Spend tie-out</li>
+            <li>Power BI Star Schema &amp; DAX <em>or</em> Python ETL</li>
+            <li>HTML Executive Report + Bleeder SKU alerts</li>
+            <li>14-day bug-fix warranty</li>
+          </ul>
+          <div class="scope-note">
+            <strong>Egypt Founding Client:</strong> EGP 14,500 (first 3 clients)<br/>
+            <strong>Scope cap:</strong> Up to 4 CSV/API sources
+          </div>
         </div>
         <div class="card" style="border-color:var(--accent);">
-          <div class="kpi-label" style="color:var(--accent);">Most Popular · 5 Days</div>
-          <div class="price">$950</div>
-          <strong>Starter Migration Sprint</strong>
+          <div class="kpi-label" style="color:var(--accent);">Track 2 · 5 Days</div>
+          <div class="price">$450–$950</div>
+          <strong>n8n 3.7.6 Migration Sprint</strong>
           <ul>
-            <li>Hardened Docker + Postgres 16 + Caddy</li>
-            <li>Migrate &amp; test up to 5 workflows</li>
-            <li>Global error alerts + nightly backups</li>
+            <li>Docker + Postgres + Caddy HTTPS on your VPS</li>
+            <li>Migrate &amp; test 3–5 core workflows</li>
+            <li>Global Error Router + verified nightly backups</li>
             <li>Runbook + 14-day warranty</li>
           </ul>
-          <div style="font-size:0.8rem; color:var(--muted);">MENA Tier: SAR 3,500 / EGP 35,000</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Scale · 7–10 Days</div>
-          <div class="price">$1,950</div>
-          <strong>Growth Migration Sprint</strong>
-          <ul>
-            <li>Everything in Starter Sprint</li>
-            <li>Up to 12 workflows migrated/built</li>
-            <li>Shopify Profit Ledger &amp; KPI digest</li>
-            <li>Handover call + 30-day warranty</li>
-          </ul>
-          <div style="font-size:0.8rem; color:var(--muted);">MENA Tier: SAR 7,200 / EGP 70,000</div>
+          <div class="scope-note">
+            <strong>Egypt Founding Client:</strong> EGP 14,500 (first 3 clients)<br/>
+            <strong>Scope cap:</strong> Max 15 nodes/workflow, standard APIs/webhooks
+          </div>
         </div>
         <div class="card">
           <div class="kpi-label">Recurring Care</div>
@@ -266,20 +354,27 @@
             <li>API breakage fixes &amp; error triage</li>
             <li>2 hrs/mo tweaks (Growth: $490/mo)</li>
           </ul>
-          <div style="font-size:0.8rem; color:var(--muted);">MENA: SAR 1,100 / EGP 12,000 mo</div>
+          <div class="scope-note">
+            <strong>Egypt / GCC:</strong> EGP 6,000–12,000 or SAR 1,100/mo<br/>
+            Full client ownership · cancel anytime
+          </div>
         </div>
+      </div>
+      <div class="notice">
+        <strong>Scope &amp; Licensing Guardrail:</strong> All n8n deployments run strictly as single-tenant instances inside your own cloud/VPS account (fully compliant with n8n's Sustainable Use License). Custom scraping, proprietary legacy protocols, multi-tenant SaaS hosting, or workflows exceeding 15 nodes are scoped separately before work begins.
       </div>
     </section>
 
     <section id="contact">
       <div class="card" style="text-align:center;">
-        <h2 class="section-title">Free 1-Workflow Teardown</h2>
-        <p class="section-desc" style="max-width:640px; margin:0 auto 20px;">
-          Run the calculator above, copy your 5-line CFO summary, and reply to our intro email or share your top workflow for a free async teardown — honest payback math, zero pushy sales deck.
+        <h2 class="section-title">Start with a Free 1-Workflow or 1-CSV Sanity Check</h2>
+        <p class="section-desc" style="max-width:660px; margin:0 auto 20px;">
+          Copy your CFO summary from the calculator above (or share a masked 20-row CSV sample) and message Yahia on LinkedIn — you'll get an honest technical readout and fixed quote within 24 hours.
         </p>
         <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px;">
-          <button type="button" class="btn btn-primary" id="copyBtnBottom">Copy Your Calculator Summary</button>
-          <a href="#calculator" class="btn">Adjust Inputs Above</a>
+          <a href="https://www.linkedin.com/in/yahia-hosny" target="_blank" rel="noopener" class="btn btn-primary">Message Yahia on LinkedIn</a>
+          <a href="./profit-demo.html" class="btn btn-green">Explore Profit Demo</a>
+          <button type="button" class="btn" id="copyBtnBottom">Copy Calculator Summary</button>
         </div>
         <div class="toast" id="copyToastBottom" style="margin:10px 0 0; min-height:18px;"></div>
       </div>
@@ -288,8 +383,8 @@
 
   <footer>
     <div class="container">
-      <strong>ShiftOps Studio</strong> · Independent Automation Engineering · Single-Tenant Client Deployments<br/>
-      Bank Transfer (IBAN) &amp; InstaPay (Egypt) accepted · No fabricated clients, logos, or testimonials.
+      <strong>ShiftOps Studio</strong> · Founded by Yahia Hosny · Financial Data Engineering &amp; n8n Automation<br/>
+      Accepted Rails: Upwork / Fiverr Escrow · Bank Transfer (IBAN) · InstaPay (Egypt)
     </div>
   </footer>
 
@@ -327,7 +422,8 @@
       const tasks = runs * steps;
       const monthlySavings = bill - infra;
       const annualSavings = monthlySavings * 12;
-      const tier = wf <= 5 ? { name: 'Starter Migration Sprint', fee: 950 }
+      const tier = wf <= 3 ? { name: '3-Workflow Migration Sprint', fee: 450 }
+        : wf <= 5 ? { name: 'Starter Migration Sprint', fee: 950 }
         : wf <= 12 ? { name: 'Growth Migration Sprint', fee: 1950 }
         : { name: 'Custom Architecture', fee: 3200 };
       const payback = monthlySavings > 0 ? tier.fee / monthlySavings : null;
@@ -356,8 +452,8 @@
       els.verdictBox.textContent = verdict;
 
       latestSummary = [
-        'ShiftOps Migration Business Case (' + platform.toUpperCase() + ' -> n8n 3.0)',
-        'Workflows: ' + wf + ' | Billable tasks/mo: ' + tasks.toLocaleString() + ' vs ' + runs.toLocaleString() + ' n8n executions',
+        'ShiftOps Migration Business Case (' + platform.toUpperCase() + ' -> n8n 3.7.6)',
+        'Workflows: ' + wf + ' (max 15 nodes/wf) | Billable tasks/mo: ' + tasks.toLocaleString() + ' vs ' + runs.toLocaleString() + ' n8n executions',
         'Current Bill: $' + bill + '/mo | Target Infra: $' + infra + '/mo',
         'Estimated Savings: $' + Math.round(monthlySavings) + '/mo ($' + Math.round(annualSavings).toLocaleString() + '/yr)',
         'Recommended Package: ' + tier.name + ' ($' + tier.fee.toLocaleString() + ' one-time)',

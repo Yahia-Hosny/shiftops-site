@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShiftOps True-Profit &amp; COD/RTO Executive Report — NileThread DTC (Synthetic Demo)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #26324a;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #38bdf8;
+      --pos: #22c55e;
+      --warn: #f59e0b;
+      --neg: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .demo-banner {
+      background: rgba(245,158,11,0.14);
+      border-bottom: 1px solid rgba(245,158,11,0.45);
+      color: #fde68a;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 8px 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border); padding-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); text-decoration: none; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .btn.active, .btn-primary { background: var(--accent); color: #06121e; border-color: var(--accent); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 18px;
+    }
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .val-pos { color: var(--pos); }
+    .val-neg { color: var(--neg); }
+    .val-warn { color: var(--warn); }
+    .callout {
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 0.92rem;
+    }
+    .callout strong { color: #e0f2fe; }
+    h2 { margin: 0 0 12px; font-size: 1.12rem; letter-spacing: -0.01em; }
+    .wf-row { display: grid; grid-template-columns: 205px 1fr 125px; gap: 12px; align-items: center; margin-bottom: 9px; font-size: 0.86rem; }
+    .wf-track { background: var(--surface-2); border-radius: 6px; height: 18px; overflow: hidden; border: 1px solid var(--border); }
+    .wf-bar { height: 100%; border-radius: 5px; }
+    .bar-base { background: #38bdf8; }
+    .bar-sub { background: #818cf8; }
+    .bar-pos { background: #22c55e; }
+    .bar-neg { background: #ef4444; }
+    .wf-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sub { font-size: 0.76rem; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .flag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .badge-bleeder { background: rgba(248,113,113,0.16); color: #fca5a5; border: 1px solid rgba(248,113,113,0.4); }
+    .badge-watch { background: rgba(245,158,11,0.15); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
+    .badge-winner { background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px; }
+    @media (max-width: 640px) {
+      .wf-row { grid-template-columns: 1fr; gap: 4px; }
+      .wf-val { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">SYNTHETIC DEMO DATASET — FOR DEMONSTRATION ONLY · Built with ShiftOps True-Profit Python Engine (SQLite Star Schema + Power BI CSV Exports)</div>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1>True-Profit &amp; COD/RTO Reconciliation Report</h1>
+        <div class="meta"><strong>NileThread DTC (Synthetic Demo)</strong> · Period: 2026-12-01 → 2026-12-14 · Currency: USD · Automated SQLite + Power BI Star Schema</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./index.html">← Back to ShiftOps Studio</a>
+        <a class="btn btn-primary" href="./index.html#pricing">Order This For Your Store</a>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card" style="margin-bottom:0;">
+        <div class="kpi-label">Gross Ordered GMV</div>
+        <div class="kpi-val">$4,764.00</div>
+        <div class="kpi-sub">Excl. $225.00 cancelled · $208.00 in transit</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="kpi-label">Delivered Net Revenue</div>
+        <div class="kpi-val">$3,500.00</div>
+        <div class="kpi-sub">COD Delivery: <strong>52.2%</strong> · RTO: <strong class="val-neg">47.8%</strong></div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="kpi-label">Contribution (Pre-Ads)</div>
+        <div class="kpi-val">$2,106.51</div>
+        <div class="kpi-sub">60.2% margin · Break-Even MER: <strong>1.66x</strong></div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="kpi-label">True Net Operating Profit</div>
+        <div class="kpi-val val-pos">$940.51</div>
+        <div class="kpi-sub">26.9% of delivered rev · After $1,166.00 ads</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:18px;">
+      <strong>ROAS Reality Check:</strong> Ad platforms report ~<strong>4.09x Gross ROAS</strong>,
+      but after stripping out COD returns (11/23 closed COD lines), discounts, shipping/RTO burn, and cancelled orders,
+      <strong>True Delivered MER is <span class="val-pos">3.00x</span></strong>
+      (a <strong>1.09x</strong> illusion gap) vs a <strong>1.66x Break-Even MER</strong>.
+      Detected <strong>1 bleeder SKU(s)</strong> dragging contribution margin.
+    </div>
+
+    <div class="card">
+      <h2>Executive P&amp;L Waterfall (USD)</h2>
+      <div class="wf-row"><div class="wf-label">Gross Ordered GMV</div><div class="wf-track"><div class="wf-bar bar-base" style="width:100.0%"></div></div><div class="wf-val ">$4,764.00</div></div><div class="wf-row"><div class="wf-label">RTO Returned Value</div><div class="wf-track"><div class="wf-bar bar-neg" style="width:17.0%"></div></div><div class="wf-val val-neg">-$810.00</div></div><div class="wf-row"><div class="wf-label">Delivered Net Revenue</div><div class="wf-track"><div class="wf-bar bar-sub" style="width:73.5%"></div></div><div class="wf-val ">$3,500.00</div></div><div class="wf-row"><div class="wf-label">COGS (Delivered Only)</div><div class="wf-track"><div class="wf-bar bar-neg" style="width:20.3%"></div></div><div class="wf-val val-neg">-$965.00</div></div><div class="wf-row"><div class="wf-label">Shipping + RTO Return Burn</div><div class="wf-track"><div class="wf-bar bar-neg" style="width:7.5%"></div></div><div class="wf-val val-neg">-$357.00</div></div><div class="wf-row"><div class="wf-label">Card Gateway Fees</div><div class="wf-track"><div class="wf-bar bar-neg" style="width:2.0%"></div></div><div class="wf-val val-neg">-$71.49</div></div><div class="wf-row"><div class="wf-label">Contribution (Pre-Ads)</div><div class="wf-track"><div class="wf-bar bar-sub" style="width:44.2%"></div></div><div class="wf-val ">$2,106.51</div></div><div class="wf-row"><div class="wf-label">Paid Ad Spend</div><div class="wf-track"><div class="wf-bar bar-neg" style="width:24.5%"></div></div><div class="wf-val val-neg">-$1,166.00</div></div><div class="wf-row"><div class="wf-label">True Net Operating Profit</div><div class="wf-track"><div class="wf-bar bar-pos" style="width:19.7%"></div></div><div class="wf-val val-pos">$940.51</div></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2 style="margin:0;">SKU Profitability &amp; Bleeder Detector</h2>
+        <div class="filter-row" style="margin:0;">
+          <button type="button" class="btn active" data-filter="ALL">All (6)</button>
+          <button type="button" class="btn" data-filter="BLEEDER">Bleeders (1)</button>
+          <button type="button" class="btn" data-filter="WATCH">Watch</button>
+          <button type="button" class="btn" data-filter="WINNER">Winners</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="skuTable">
+          <thead>
+            <tr>
+              <th>SKU / Product</th>
+              <th class="num">Deliv / RTO</th>
+              <th class="num">RTO %</th>
+              <th class="num">Delivered Rev</th>
+              <th class="num">COGS</th>
+              <th class="num">Ship + RTO Burn</th>
+              <th class="num">Contrib (Pre-Ads)</th>
+              <th class="num">Margin %</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-flag="BLEEDER"><td><strong>SKU-WATCH-05</strong><div class="sub">Chrono Minimal Watch · Accessories</div></td><td class="num">3 / 6</td><td class="num">66.7%</td><td class="num">$227.00</td><td class="num">$116.00</td><td class="num">$115.50</td><td class="num val-neg">-$4.50</td><td class="num">-2.0%</td><td><span class="flag badge-bleeder">BLEEDER</span></td></tr><tr data-flag="WATCH"><td><strong>SKU-BAG-06</strong><div class="sub">Canvas Crossbody Bag · Accessories</div></td><td class="num">4 / 1</td><td class="num">20.0%</td><td class="num">$347.00</td><td class="num">$99.00</td><td class="num">$35.00</td><td class="num val-pos">$207.50</td><td class="num">59.8%</td><td><span class="flag badge-watch">WATCH</span></td></tr><tr data-flag="WINNER"><td><strong>SKU-HOODIE-02</strong><div class="sub">Heavyweight Fleece Hoodie · Apparel</div></td><td class="num">6 / 1</td><td class="num">14.3%</td><td class="num">$665.00</td><td class="num">$180.00</td><td class="num">$53.50</td><td class="num val-pos">$416.09</td><td class="num">62.6%</td><td><span class="flag badge-winner">WINNER</span></td></tr><tr data-flag="WINNER"><td><strong>SKU-LINEN-01</strong><div class="sub">Linen Resort Shirt · Apparel</div></td><td class="num">5 / 1</td><td class="num">16.7%</td><td class="num">$671.00</td><td class="num">$180.00</td><td class="num">$42.50</td><td class="num val-pos">$430.02</td><td class="num">64.1%</td><td><span class="flag badge-winner">WINNER</span></td></tr><tr data-flag="WATCH"><td><strong>SKU-SNEAKER-03</strong><div class="sub">Court Low Sneaker · Footwear</div></td><td class="num">5 / 2</td><td class="num">28.6%</td><td class="num">$715.00</td><td class="num">$186.00</td><td class="num">$68.00</td><td class="num val-pos">$446.47</td><td class="num">62.4%</td><td><span class="flag badge-watch">WATCH</span></td></tr><tr data-flag="WINNER"><td><strong>SKU-BUNDLE-04</strong><div class="sub">Weekend Travel Bundle · Bundles</div></td><td class="num">5 / 0</td><td class="num">0.0%</td><td class="num">$875.00</td><td class="num">$204.00</td><td class="num">$42.50</td><td class="num val-pos">$610.93</td><td class="num">69.8%</td><td><span class="flag badge-winner">WINNER</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>Ad Spend by Platform</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Platform</th><th class="num">Campaigns</th><th class="num">Spend</th><th class="num">Share</th></tr>
+            </thead>
+            <tbody><tr><td><strong>Meta Ads</strong></td><td class="num">3</td><td class="num">$713.00</td><td class="num">61.1%</td></tr><tr><td><strong>TikTok Ads</strong></td><td class="num">2</td><td class="num">$291.00</td><td class="num">25.0%</td></tr><tr><td><strong>Google Ads</strong></td><td class="num">2</td><td class="num">$162.00</td><td class="num">13.9%</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>Automated Reconciliation (6/6 Passed)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Check</th><th class="num">Expected</th><th class="num">Actual</th><th>Status</th></tr>
+            </thead>
+            <tbody><tr><td>Order Row Conservation (Total = Valid + Quarantined)</td><td class="num">45</td><td class="num">45</td><td><span class="flag badge-winner">PASS</span></td></tr><tr><td>Delivered Net Revenue Tie-Out (Gross - Discount + Ship)</td><td class="num">3500.0</td><td class="num">3500.0</td><td><span class="flag badge-winner">PASS</span></td></tr><tr><td>Contribution Profit Tie-Out (Pre-Ads)</td><td class="num">2106.51</td><td class="num">2106.51</td><td><span class="flag badge-winner">PASS</span></td></tr><tr><td>SKU Sum vs Portfolio Contribution Tie-Out</td><td class="num">2106.51</td><td class="num">2106.51</td><td><span class="flag badge-winner">PASS</span></td></tr><tr><td>True Net Operating Profit Tie-Out (After Ad Spend)</td><td class="num">940.51</td><td class="num">940.51</td><td><span class="flag badge-winner">PASS</span></td></tr><tr><td>Daily P&amp;L Sum vs Portfolio Net Profit Tie-Out</td><td class="num">940.51</td><td class="num">940.51</td><td><span class="flag badge-winner">PASS</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h2>Data Quality Quarantine Log (2 of 45 rows isolated)</h2>
+      <div class="sub" style="margin-bottom:10px;">Malformed rows or unmapped SKUs are isolated automatically before entering financial totals — zero silent corruption.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>SKU</th><th class="num">Qty</th><th class="num">Gross Sales</th><th>Quarantine Reason</th></tr>
+          </thead>
+          <tbody><tr><td><code>ORD-BAD-991</code></td><td><code>SKU-MISSING-999</code></td><td class="num">1</td><td class="num">95.00</td><td class="val-warn">unknown_sku:SKU-MISSING-999</td></tr><tr><td><code>ORD-BAD-992</code></td><td><code>SKU-LINEN-01</code></td><td class="num">0</td><td class="num">-70.00</td><td class="val-warn">invalid_qty_must_be_gt_0; invalid_gross_sales_negative</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      Generated by <strong>ShiftOps True-Profit Engine</strong> (Python 3.12 · SQLite Star Schema · Power BI CSV Export) · Built by Yahia Hosny ·
+      <a href="https://yahia-hosny.github.io/financial-data-analyst-portfolio/" style="color:var(--accent);">Portfolio</a> ·
+      <a href="https://github.com/Yahia-Hosny/sales-reporting-pipeline" style="color:var(--accent);">Open-Source Pipeline</a>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const rows = document.querySelectorAll('#skuTable tbody tr');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-filter');
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        rows.forEach(r => {
+          r.style.display = (target === 'ALL' || r.getAttribute('data-flag') === target) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
